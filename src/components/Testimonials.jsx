@@ -32,8 +32,8 @@ function Testimonials() {
                   <div className="all-testimonials__box__name__profile">
                     <img src={Img2} alt="user_img" />
                     <span>
-                      <h4>John Doe</h4>
-                      <p>Los Angeles</p>
+                      <h4>Andre</h4>
+                      <p>Pamulang</p>
                     </span>
                   </div>
                 </div>
@@ -51,8 +51,8 @@ function Testimonials() {
                   <div className="all-testimonials__box__name__profile">
                     <img src={Img3} alt="user_img" />
                     <span>
-                      <h4>Jane Doe</h4>
-                      <p>San Jose</p>
+                      <h4>Ica sarah</h4>
+                      <p>Setiabudi</p>
                     </span>
                   </div>
                 </div>

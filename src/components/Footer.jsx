@@ -35,7 +35,7 @@ function Footer() {
                   rel="noreferrer"
                   href="https://linkedin/in/hristijanmicevski/"
                 >
-                  Created by Hristijan ©
+                  Created by GGG ©
                 </a>
               </li>
             </ul>

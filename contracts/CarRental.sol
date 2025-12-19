@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.9;
 
 contract CarRental {
+    // 1. Simpan alamat Admin/Owner
+    address public owner; // <--- TAMBAHAN
+
     struct Reservation {
         address renter;
         string carType;
@@ -10,7 +13,7 @@ contract CarRental {
         bool confirmed;
     }
 
-    Reservation[] public reservations;
+    mapping(uint256 => Reservation) public reservations;
     uint256 public reservationCount;
 
     event CarBooked(address indexed renter, string carType, uint256 pickUpDate, uint256 dropOffDate);
@@ -18,6 +21,8 @@ contract CarRental {
     event ReservationCanceled(uint256 indexed reservationId);
 
     constructor() {
+        // 2. Set akun pen-deploy sebagai Owner otomatis
+        owner = msg.sender; // <--- TAMBAHAN
         reservationCount = 0;
     }
 
@@ -25,49 +30,38 @@ contract CarRental {
         string memory _carType,
         uint256 _pickUpDate,
         uint256 _dropOffDate
-    ) external {
-        reservations.push(Reservation(msg.sender, _carType, _pickUpDate, _dropOffDate, false));
+    ) external payable {
+        require(msg.value > 0, "Payment required");
+        reservations[reservationCount] = Reservation(
+            msg.sender,
+            _carType,
+            _pickUpDate,
+            _dropOffDate,
+            false
+        );
         reservationCount++;
         emit CarBooked(msg.sender, _carType, _pickUpDate, _dropOffDate);
     }
 
-    function confirmReservation(uint256 _reservationId) external {
-        require(_reservationId < reservationCount, "Invalid reservation ID");
-        Reservation storage reservation = reservations[_reservationId];
-        require(msg.sender == reservation.renter, "Only the renter can confirm");
+    // Fungsi Validasi oleh Admin
+    function confirmReservation(uint256 _id) external {
+        // 3. CEK: Apakah pengirim adalah Owner? Jika bukan, tolak!
+        require(msg.sender == owner, "Only Admin can confirm reservation"); // <--- TAMBAHAN UTAMA
 
-        reservation.confirmed = true;
-        emit ReservationConfirmed(_reservationId);
+        require(_id < reservationCount, "Invalid ID");
+        reservations[_id].confirmed = true;
+        emit ReservationConfirmed(_id);
     }
 
-    function cancelReservation(uint256 _reservationId) external {
-        require(_reservationId < reservationCount, "Invalid reservation ID");
-        Reservation storage reservation = reservations[_reservationId];
-        require(msg.sender == reservation.renter, "Only the renter can cancel");
-
-        delete reservations[_reservationId];
-        emit ReservationCanceled(_reservationId);
+    function cancelReservation(uint256 _id) external {
+        require(_id < reservationCount, "Invalid ID");
+        // Opsional: Bolehkan admin membatalkan juga jika perlu
+        // require(msg.sender == reservations[_id].renter || msg.sender == owner, "Not authorized");
+        
+        delete reservations[_id];
+        emit ReservationCanceled(_id);
     }
 
-    function getReservation(uint256 _reservationId)
-        external
-        view
-        returns (
-            address renter,
-            string memory carType,
-            uint256 pickUpDate,
-            uint256 dropOffDate,
-            bool confirmed
-        )
-    {
-        require(_reservationId < reservationCount, "Invalid reservation ID");
-        Reservation storage reservation = reservations[_reservationId];
-        return (
-            reservation.renter,
-            reservation.carType,
-            reservation.pickUpDate,
-            reservation.dropOffDate,
-            reservation.confirmed
-        );
-    }
+    receive() external payable {}
+    fallback() external payable {}
 }

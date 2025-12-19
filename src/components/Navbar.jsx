@@ -114,5 +114,4 @@ function Navbar() {
     </>
   );
 }
-
-export default Navbar;
+export default Navbar;  // <--- TAMBAHKAN BARIS INI

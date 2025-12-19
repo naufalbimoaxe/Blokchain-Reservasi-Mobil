@@ -24,7 +24,7 @@ body {
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #ff4d30 white;
+  scrollbar-color: #1f2661 white;
 }
 
 /* Chrome, Edge and Safari */
@@ -48,15 +48,15 @@ body {
 
 *::-webkit-scrollbar-thumb {
   border-radius: 20px;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 
 *::-webkit-scrollbar-thumb:active {
-  background-color: #ff2525;
+  background-color: #0A1C2E; /* Ganti: #ff2525 -> #0A1C2E */
 }
 
 .navbar {
@@ -96,7 +96,7 @@ body {
   transition: all 0.3s;
 }
 .navbar__links a:hover {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 @media (max-width: 1000px) {
   .navbar__links {
@@ -113,19 +113,19 @@ body {
 @media (max-width: 1000px) {
 }
 .navbar__buttons__connect {
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   color: white;
   padding: 1.5rem 3rem;
   border-radius: 3px;
   border:none;
   font-size: 1.8rem;
   font-weight: 600;
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.35);
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.35); /* Ganti: rgba(255, 83, 48, 0.35) -> rgba(26, 59, 92, 0.35) */
   transition: all 0.3s;
 }
 .navbar__buttons__connect:hover {
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.5);
-  background-color: #fa4226;
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.5); /* Ganti: rgba(255, 83, 48, 0.5) -> rgba(26, 59, 92, 0.5) */
+  background-color: #0F253C; /* Ganti: #fa4226 -> #0F253C (Darker Blue) */
 }
 .navbar__buttons a {
   text-decoration: none;
@@ -154,7 +154,7 @@ body {
   transition: all 0.3s;
 }
 .mobile-navbar__close:hover {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .mobile-navbar__links {
   display: flex;
@@ -171,7 +171,7 @@ body {
   transition: all 0.3s;
 }
 .mobile-navbar__links li a:hover {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 
 .open-nav {
@@ -182,7 +182,7 @@ body {
   position: fixed;
   font-size: 2.5rem;
   color: white;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   border: 3px solid white;
   width: 2rem;
   height: 2rem;
@@ -241,7 +241,7 @@ body {
   gap: 2rem;
 }
 .book-content__box .box-form b {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 @media (max-width: 1000px) {
   .book-content__box .box-form {
@@ -263,7 +263,7 @@ body {
   margin-bottom: 1.2rem;
 }
 .book-content__box .box-form__car-type label i {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .book-content__box .box-form__car-type select {
   font-size: 1.5rem;
@@ -293,7 +293,7 @@ body {
   margin-bottom: 1.2rem;
 }
 .book-content__box .box-form__car-time label i {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .book-content__box .box-form__car-time ::-webkit-datetime-edit {
   padding: 1.3rem 1.3rem;
@@ -312,13 +312,13 @@ body {
   font-weight: 600;
   border-radius: 3px;
   color: white;
-  background-color: #ff4d30;
-  box-shadow: 0 10px 15px rgba(255, 83, 48, 0.35);
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
+  box-shadow: 0 10px 15px rgba(26, 59, 92, 0.35); /* Ganti: rgba(255, 83, 48, 0.35) -> rgba(26, 59, 92, 0.35) */
   cursor: pointer;
   transition: all 0.3s;
 }
 .book-content__box button:hover {
-  box-shadow: 0 10px 15px rgba(255, 83, 48, 0.55);
+  box-shadow: 0 10px 15px rgba(26, 59, 92, 0.55); /* Ganti: rgba(255, 83, 48, 0.55) -> rgba(26, 59, 92, 0.55) */
 }
 
 .error-message {
@@ -409,7 +409,7 @@ body {
   display: flex;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   border-radius: 3px;
   color: white;
   align-items: center;
@@ -448,7 +448,7 @@ body {
 }
 .booking-modal__car-info__dates h5 {
   font-size: 1.8rem;
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .booking-modal__car-info__dates span {
   display: flex;
@@ -491,7 +491,7 @@ body {
 }
 .booking-modal__car-info__model h5 {
   font-size: 1.8rem;
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .booking-modal__car-info__model h5 span {
   color: #010103;
@@ -509,7 +509,7 @@ body {
 .booking-modal__person-info h4 {
   font-size: 1.8rem;
   text-transform: uppercase;
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   margin-bottom: 2rem;
 }
 
@@ -562,7 +562,7 @@ body {
   color: #777777;
 }
 .info-form__2col span label b, .info-form__1col span label b {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .info-form__2col span input, .info-form__1col span input {
   padding: 14px 15px;
@@ -589,17 +589,17 @@ body {
   font-size: 2.4rem;
   color: white;
   font-weight: 700;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   border-radius: 3px;
   border: none;
   padding: 1.2rem 2rem;
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.35);
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.35); /* Ganti: rgba(255, 83, 48, 0.35) -> rgba(26, 59, 92, 0.35) */
   cursor: pointer;
   transition: all 0.2s;
 }
 .reserve-button button:hover {
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.6);
-  background-color: #fa4226;
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.6); /* Ganti: rgba(255, 83, 48, 0.6) -> rgba(26, 59, 92, 0.6) */
+  background-color: #0F253C; /* Ganti: #fa4226 -> #0F253C (Darker Blue) */
 }
 
 .dates-div {
@@ -730,7 +730,7 @@ body {
   text-align: left;
 }
 .pick-box button:hover {
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   color: white;
 }
 
@@ -753,7 +753,7 @@ body {
 }
 .pick-description__price {
   width: 100%;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   font-size: 1.8rem;
   display: flex;
   border-radius: 3px;
@@ -795,8 +795,8 @@ body {
   text-decoration: none;
   font-weight: 600;
   color: white;
-  background-color: #ff4d30;
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.35);
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.35); /* Ganti: rgba(255, 83, 48, 0.35) -> rgba(26, 59, 92, 0.35) */
   padding: 1rem 1rem;
   border-radius: 3px;
   display: flex;
@@ -806,8 +806,8 @@ body {
   transition: all 0.3s;
 }
 .cta-btn:hover {
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.6);
-  background-color: #fa4226;
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.6); /* Ganti: rgba(255, 83, 48, 0.6) -> rgba(26, 59, 92, 0.6) */
+  background-color: #0F253C; /* Ganti: #fa4226 -> #0F253C (Darker Blue) */
 }
 
 .box-cars {
@@ -830,7 +830,7 @@ body {
 }
 
 .colored-button {
-  background-color: #ff4d30 !important;
+  background-color: #1A3B5C !important; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   color: white;
 }
 
@@ -838,7 +838,7 @@ body {
   width: 48px;
   height: 48px;
   border: 5px solid rgba(0, 0, 0, 0.2588235294);
-  border-bottom-color: #ff3d00;
+  border-bottom-color: #1A3B5C; /* Ganti: #ff3d00 -> #1A3B5C (Navy Blue) */
   border-radius: 50%;
   display: inline-block;
   box-sizing: border-box;
@@ -925,19 +925,19 @@ body {
   text-decoration: none;
   color: white;
   font-weight: 700;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   padding: 1.5rem 2.5rem;
   border-radius: 0.3rem;
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.35);
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.35); /* Ganti: rgba(255, 83, 48, 0.35) -> rgba(26, 59, 92, 0.35) */
   transition: all 0.3s;
-  border: 2px solid #ff4d30;
+  border: 2px solid #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   font-size: 1.6rem;
   width: -moz-fit-content;
   width: fit-content;
 }
 .text-container__left a:hover {
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.6);
-  background-color: #fa4226;
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.6); /* Ganti: rgba(255, 83, 48, 0.6) -> rgba(26, 59, 92, 0.6) */
+  background-color: #0F253C; /* Ganti: #fa4226 -> #0F253C (Darker Blue) */
 }
 .text-container__right {
   display: flex;
@@ -1058,7 +1058,7 @@ body {
 
 .quotes-icon {
   font-size: 6.2rem;
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   position: absolute;
   bottom: 33px;
   right: 60px;
@@ -1113,7 +1113,7 @@ footer {
   transition: all 0.2s;
 }
 .footer-content__1 li a:hover {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .footer-content__1 li:nth-child(1) {
   font-size: 2.4rem;
@@ -1147,7 +1147,7 @@ footer {
   transition: all 0.2s;
 }
 .footer-content__2 a:hover {
-  color: #ff4d30;
+  color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
 }
 .footer-content__2 li {
   font-size: 1.6rem;
@@ -1181,12 +1181,12 @@ footer {
   text-decoration: none;
   color: white;
   font-weight: 700;
-  background-color: #ff4d30;
+  background-color: #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   padding: 1.5rem 2.5rem;
   border-radius: 0.3rem;
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.25);
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.25); /* Ganti: rgba(255, 83, 48, 0.25) -> rgba(26, 59, 92, 0.25) */
   transition: all 0.3s;
-  border: 2px solid #ff4d30;
+  border: 2px solid #1A3B5C; /* Ganti: #ff4d30 -> #1A3B5C (Navy Blue) */
   font-size: 1.6rem;
   width: -moz-fit-content;
   width: fit-content;
@@ -1194,6 +1194,6 @@ footer {
   width: 100%;
 }
 .submit-email:hover {
-  box-shadow: 0 10px 15px 0 rgba(255, 83, 48, 0.4);
-  background-color: #fa4226;
+  box-shadow: 0 10px 15px 0 rgba(26, 59, 92, 0.4); /* Ganti: rgba(255, 83, 48, 0.4) -> rgba(26, 59, 92, 0.4) */
+  background-color: #0F253C; /* Ganti: #fa4226 -> #0F253C (Darker Blue) */
 }

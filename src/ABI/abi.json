@@ -62,6 +62,10 @@
     "type": "event"
   },
   {
+    "stateMutability": "payable",
+    "type": "fallback"
+  },
+  {
     "inputs": [
       {
         "internalType": "string",
@@ -81,14 +85,14 @@
     ],
     "name": "bookCar",
     "outputs": [],
-    "stateMutability": "nonpayable",
+    "stateMutability": "payable",
     "type": "function"
   },
   {
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "_reservationId",
+        "name": "_id",
         "type": "uint256"
       }
     ],
@@ -101,7 +105,7 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "_reservationId",
+        "name": "_id",
         "type": "uint256"
       }
     ],
@@ -111,39 +115,13 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_reservationId",
-        "type": "uint256"
-      }
-    ],
-    "name": "getReservation",
+    "inputs": [],
+    "name": "owner",
     "outputs": [
       {
         "internalType": "address",
-        "name": "renter",
+        "name": "",
         "type": "address"
-      },
-      {
-        "internalType": "string",
-        "name": "carType",
-        "type": "string"
-      },
-      {
-        "internalType": "uint256",
-        "name": "pickUpDate",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "dropOffDate",
-        "type": "uint256"
-      },
-      {
-        "internalType": "bool",
-        "name": "confirmed",
-        "type": "bool"
       }
     ],
     "stateMutability": "view",
@@ -200,5 +178,9 @@
     ],
     "stateMutability": "view",
     "type": "function"
+  },
+  {
+    "stateMutability": "payable",
+    "type": "receive"
   }
 ]

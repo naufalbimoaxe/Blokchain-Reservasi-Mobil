@@ -4,6 +4,7 @@ import PickCar from "./components/PickCar";
 import ChooseUs from "./components/ChooseUs";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
+import React from "react";
 
 function Home() {
   return (

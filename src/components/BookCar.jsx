@@ -8,10 +8,8 @@ import CarBmw from "../images/cars-big/bmw-box.png";
 import CarKia from "../images/cars-big/sportage-box.png";
 import CarMini from "../images/cars-big/mini-box.png";
 
-
 import contractABI from '../ABI/abi.json';
-const contractAddress = "0x8d1aD974F97AE8671E8F345f254a5CFD22CE21BF";
-
+const contractAddress = "0xa8Ea6fa88C6A587b4da940CB35ce0C15751b6D5A";
 
 const provider = new ethers.providers.Web3Provider(window.ethereum);
 const signer = provider.getSigner();
@@ -106,7 +104,7 @@ function BookCar() {
     }
   }, [modal]);
 
-  // confirm modal booking
+  // confirm modal booking (MENGGUNAKAN BIGNUMBER DAN GAS TINGGI)
   const confirmBooking = async (e) => {
     e.preventDefault();
     const errorMsg = document.querySelector(".error-message");
@@ -124,15 +122,21 @@ function BookCar() {
       errorMsg.style.display = "flex";
       errorMsg.textContent = "Missing field";
     } else {
-      const pickUpDate = new Date(pickTime).getTime() / 1000;
-      const dropOffDate = new Date(dropTime).getTime() / 1000;
-  
+      
       try {
-        // Calculate the duration of the rental in seconds
-        const pickUpDateInSeconds = new Date(pickTime).getTime() / 1000;
-        const dropOffDateInSeconds = new Date(dropTime).getTime() / 1000;
+        // Konversi tanggal ke Unix Timestamp (detik)
+        const pickUpDateInSeconds = Math.floor(new Date(pickTime).getTime() / 1000);
+        const dropOffDateInSeconds = Math.floor(new Date(dropTime).getTime() / 1000);
         const durationInSeconds = dropOffDateInSeconds - pickUpDateInSeconds;
   
+        // Periksa durasi, harus lebih dari 0 detik
+        if (durationInSeconds <= 0) {
+            errorMsg.style.display = "flex";
+            errorMsg.textContent = "Duration is zero or negative. Please choose different Pick-up and Drop-off dates.";
+            console.error("Duration is zero or negative, transaction aborted.");
+            return;
+        }
+
         // Find the selected car in the CAR_DATA array
         const selectedCar = CAR_DATA.find((car) => car[0].name === carType);
   
@@ -140,25 +144,37 @@ function BookCar() {
           errorMsg.style.display = "flex";
           errorMsg.textContent = "Invalid car type";
         } else {
-          // Extract the price of the selected car
-          const carPrice = parseFloat(selectedCar[0].price);
+          // --- LOGIKA PERHITUNGAN BIGNUMBER KRITIS (ANTI-PEMBULATAN NOL) ---
+          
+          // 1. Konversi harga harian ke Wei (BigNumber)
+          const dailyPriceWei = ethers.utils.parseEther(selectedCar[0].price);
+
+          // 2. Tentukan BigNumber untuk durasi dan 1 hari
+          const totalDurationBig = ethers.BigNumber.from(durationInSeconds);
+          const secondsInDayBig = ethers.BigNumber.from(24 * 3600); // 86400
+
+          // 3. Hitung Total Biaya dalam Wei: (Harga Wei * Durasi Detik) / Detik per Hari
+          const paymentAmount = dailyPriceWei.mul(totalDurationBig).div(secondsInDayBig);
+
+          // DEBUGGING: Log total cost
+          console.log(`Calculated total cost (Wei): ${paymentAmount.toString()}`);
+          console.log(`Calculated total cost (ETH): ${ethers.utils.formatEther(paymentAmount)}`);
+
+          // --- AKHIR LOGIKA PERHITUNGAN BIGNUMBER ---
+
+          // Meningkatkan Gas Limit untuk menghindari revert karena estimasi yang rendah
+          const gasLimit = 500000; // Ditingkatkan dari 300000
   
-          // Calculate the total cost based on the car price and duration
-          const totalCost = (carPrice * durationInSeconds) / (24 * 3600); // Convert to days
-  
-          // You can display the total cost to the user or proceed with payment here
-          console.log(`Total cost: ETH ${totalCost.toFixed(2)}`);
-  
-          // Prompt the user to pay using MetaMask
-          const paymentAmount = ethers.utils.parseUnits(totalCost.toFixed(2), 'ether'); // Convert to wei
-          const gasLimit = 300000;
-  
-          // Send the payment transaction to the carRentalContract
-          const transaction = await signer.sendTransaction({
-            to: carRentalContract.address, // Replace with the address of your carRentalContract
-            value: paymentAmount,
-            gasLimit: gasLimit,
-          });
+          // PANGGIL FUNGSI bookCar DI SMART CONTRACT
+          const transaction = await carRentalContract.bookCar(
+            carType, 
+            pickUpDateInSeconds, 
+            dropOffDateInSeconds, 
+            {
+              value: paymentAmount, 
+              gasLimit: gasLimit,
+            }
+          );
           
           // Check if the transaction was successful
           await transaction.wait();
@@ -169,10 +185,20 @@ function BookCar() {
           doneMsg.style.display = "flex";
         }
       } catch (error) {
-        // Handle errors (e.g., user rejected the transaction)
+        // Handle errors (e.g., user rejected the transaction or contract reverted)
         console.error("Payment error:", error);
         errorMsg.style.display = "flex";
-        errorMsg.textContent = "Payment failed";
+        
+        // Pesan yang lebih deskriptif
+        let userMessage = "Transaction failed. Please check wallet balance and try a longer date range.";
+        if (error.reason && error.reason.includes('Payment required')) {
+            userMessage = "Payment failed: Total cost is calculated as zero. Please try a longer rental period (at least 2 days).";
+        } else if (error.reason) {
+            userMessage = `Payment failed: ${error.reason}`;
+        } else if (error.message.includes('insufficient funds')) {
+             userMessage = "Payment failed: Insufficient ETH in your wallet (Ganache account).";
+        }
+        errorMsg.textContent = userMessage;
       }
     }
   };
@@ -280,11 +306,11 @@ function BookCar() {
                   </label>
                   <select value={pickUp} onChange={handlePick}>
                     <option>Select pick up location</option>
-                    <option>Los Angeles</option>
-                    <option>San Diego</option>
-                    <option>Sacramento</option>
-                    <option>San Jose</option>
-                    <option>Long Beach</option>
+                    <option>Sudirman</option>
+                    <option>Setiabudi</option>
+                    <option>Depok</option>
+                    <option>Bintaro</option>
+                    <option>Lapangan Banteng</option>
                   </select>
                 </div>
 
@@ -295,11 +321,11 @@ function BookCar() {
                   </label>
                   <select value={dropOff} onChange={handleDrop}>
                     <option>Select drop off location</option>
-                    <option>Los Angeles</option>
-                    <option>San Diego</option>
-                    <option>Sacramento</option>
-                    <option>San Jose</option>
-                    <option>Long Beach</option>
+                    <option>Sudirman</option>
+                    <option>Setiabudi</option>
+                    <option>Depok</option>
+                    <option>Bintaro</option>
+                    <option>Lapangan Banteng</option>
                   </select>
                 </div>
 
